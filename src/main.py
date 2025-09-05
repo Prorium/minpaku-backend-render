@@ -26,7 +26,14 @@ def init_db():
 
 @app.route('/')
 def home():
+    # アプリ起動時にデータベースを初期化
+    init_db()
     return jsonify({"message": "民泊シミュレーター API", "status": "running"})
+
+@app.route('/init')
+def initialize():
+    init_db()
+    return jsonify({"message": "データベース初期化完了", "status": "success"})
 
 @app.route('/webhook', methods=['POST'])
 def webhook():
